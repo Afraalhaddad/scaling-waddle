@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Welcome 2027</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+    text-align: center;
+    padding: 40px 15px;
+    color: #333;
+}
+
+.card {
+    background: white;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+h1 {
+    color: #1565c0;
+    font-size: 32px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #666;
+}
+
+#message {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 35px 0;
+    line-height: 1.6;
+    min-height: 100px;
+}
+
+button {
+    background: #1565c0;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #777;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🎉 Welcome to 2027!</h1>
+
+    <p class="subtitle">
+        A New Year, A New Message!
+    </p>
+
+    <p>
+        Your special message for 2027 is:
+    </p>
+
+    <div id="message"></div>
+
+    <button onclick="newMessage()">
+        🎁 Discover Another Message
+    </button>
+
+    <div class="footer">
+        Wishing you success, happiness and growth!
+        <br><br>
+        With appreciation, HR Team ❤️
+    </div>
+
+</div>
+
+<script>
+const messages = [
+    "🌟 2027 is your year to shine!",
+    "🚀 Great opportunities are coming your way!",
+    "💪 Believe in yourself. You are capable of amazing things!",
+    "🌸 Small steps lead to big achievements.",
+    "🏆 Your dedication makes a difference every day.",
+    "💡 Your ideas can inspire positive change.",
+    "❤️ You are an important part of our team.",
+    "🎯 New year, new goals, new possibilities!",
+    "🌈 Keep growing, learning, and inspiring others.",
+    "✨ Let's make 2027 a year to remember!"
+];
+
+let previous = -1;
+
+function newMessage() {
+    let index;
+
+    do {
+        index = Math.floor(Math.random() * messages.length);
+    } while (index === previous);
+
+    previous = index;
+
+    document.getElementById("message").textContent =
+        messages[index];
+}
+
+newMessage();
+</script>
+
+</body>
+</html>
